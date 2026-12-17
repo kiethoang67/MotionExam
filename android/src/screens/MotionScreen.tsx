@@ -47,7 +47,7 @@ const MotionScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.header}>Motion Sensor Tracker</Text>
-      <Text style={styles.subHeader}>Quaternion (X, Y, Z{MotionModule.w !== null ? ', W' : ''})</Text>
+      <Text style={styles.subHeader}>Quaternion (X, Y, Z)</Text>
 
       <View style={styles.card}>
         <View style={styles.row}>
