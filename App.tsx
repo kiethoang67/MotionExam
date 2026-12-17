@@ -1,36 +1,54 @@
+/**
+ * Sample React Native App
+ * https://github.com/facebook/react-native
+ *
+ * @format
+ */
+
 import React from 'react';
-import {Platform, StatusBar, StyleSheet, Text, View} from 'react-native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import {
+  SafeAreaProvider,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
+import ProductScreen from './src/screens/ProductScreen';
+import AddProduct from './src/screens/AddProduct';
+import ProductDetails from './src/screens/ProductDetails';
+import { NavigationContainer } from '@react-navigation/native';
+import StudentScreen from './src/screens/StudentScreen';
+import EditStudent from './src/screens/EditStudent';
+import AddStudent from './src/screens/AddStudent';
 
-const TOP_INSET =
-  Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) : 44;
+const Stack = createNativeStackNavigator();
 
-export default function App() {
+const RootStack = () => {
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
-      <Text style={styles.title}>CSW 434 Final Exam</Text>
-      <Text style={styles.subtitle}>
-        Initial React Native Android project is ready. Start coding in App.tsx.
-      </Text>
-    </View>
+    <Stack.Navigator>
+      <Stack.Screen
+        name="Product"
+        component={ProductScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen name="AddProduct" component={AddProduct} />
+      <Stack.Screen name="ProductDetails" component={ProductDetails} />
+      <Stack.Screen
+        name="Student List"
+        component={StudentScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen name="Add Student" component={AddStudent} />
+      <Stack.Screen name="Edit Student" component={EditStudent} />
+    </Stack.Navigator>
+  );
+};
+function App() {
+  return (
+    <NavigationContainer>
+      <SafeAreaProvider>
+        <RootStack />
+      </SafeAreaProvider>
+    </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#ffffff',
-    paddingTop: TOP_INSET + 24,
-    paddingHorizontal: 24,
-    gap: 12,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#111111',
-  },
-  subtitle: {
-    fontSize: 15,
-    color: '#444444',
-  },
-});
+export default App;
